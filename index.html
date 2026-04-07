@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Draw</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <h1>✋ Air Draw</h1>
+
+  <!-- Control Panel -->
+  <div id="controls">
+
+    <!-- Row 1: Color + Brush -->
+    <div class="control-row">
+      <div class="control-group">
+        <label for="colorPicker">Color</label>
+        <input type="color" id="colorPicker" value="#e94560" />
+      </div>
+
+      <div class="control-group">
+        <label for="brushSize">Brush: <span id="brushValue">4</span>px</label>
+        <input type="range" id="brushSize" min="1" max="30" value="4" />
+      </div>
+
+      <!-- Brush Style dropdown -->
+      <div class="control-group">
+        <label for="brushStyle">Style</label>
+        <select id="brushStyle">
+          <option value="solid">— Solid</option>
+          <option value="dashed">- - Dashed</option>
+          <option value="dotted">· · Dotted</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Row 2: Mode Buttons -->
+    <div class="control-row">
+      <button id="rainbowBtn">🌈 Rainbow</button>
+      <button id="eraserBtn">🧹 Eraser</button>
+      <button id="undoBtn">↩️ Undo</button>
+      <button id="bgToggleBtn">🌗 Light Mode</button>
+      <button id="clearBtn">🗑️ Clear</button>
+    </div>
+
+  </div>
+
+  <!-- Video + Canvas stack -->
+  <div id="container">
+    <video id="webcam" autoplay playsinline></video>
+    <!-- Drawing canvas (persistent) -->
+    <canvas id="draw-canvas"></canvas>
+    <!-- Particle canvas (cleared every frame) -->
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- Status bar -->
+  <div id="status">☝️ Raise index finger to draw</div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

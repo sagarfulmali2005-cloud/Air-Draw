@@ -1,0 +1,241 @@
+/* ── Reset ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a1a2e;
+  color: #eee;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 14px;
+  padding: 20px;
+  transition: background 0.4s, color 0.4s;
+}
+
+body.light-mode {
+  background-color: #f0f0f0;
+  color: #111;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #e94560;
+  letter-spacing: 2px;
+}
+
+/* ── Controls Panel ── */
+#controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 14px 24px;
+  backdrop-filter: blur(10px);
+  transition: background 0.4s;
+}
+
+body.light-mode #controls {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.control-group label {
+  font-size: 0.72rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+body.light-mode .control-group label {
+  color: #555;
+}
+
+/* Color picker */
+#colorPicker {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: none;
+  padding: 2px;
+}
+
+/* Brush slider */
+#brushSize {
+  width: 120px;
+  accent-color: #e94560;
+  cursor: pointer;
+}
+
+/* Brush style dropdown */
+#brushStyle {
+  background: rgba(255,255,255,0.1);
+  color: #eee;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.2s;
+}
+
+#brushStyle:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+body.light-mode #brushStyle {
+  background: rgba(0,0,0,0.08);
+  color: #222;
+  border-color: rgba(0,0,0,0.15);
+}
+
+/* ── Buttons ── */
+button {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  font-weight: bold;
+  background: rgba(255,255,255,0.1);
+  color: #eee;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+body.light-mode button {
+  background: rgba(0,0,0,0.08);
+  color: #222;
+}
+
+/* Clear */
+#clearBtn {
+  background: #e94560;
+  color: white;
+}
+#clearBtn:hover {
+  background: #c73652;
+  box-shadow: 0 0 12px rgba(233,69,96,0.5);
+}
+
+/* Undo */
+#undoBtn:hover {
+  box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+/* Eraser active */
+#eraserBtn.active {
+  background: #f39c12;
+  color: white;
+  border-color: #f1c40f;
+  box-shadow: 0 0 14px rgba(243,156,18,0.6);
+}
+
+/* Rainbow active */
+#rainbowBtn.active {
+  background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #c77dff);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 0 14px rgba(255,180,100,0.5);
+  animation: rainbowShift 2s linear infinite;
+  background-size: 200% 100%;
+}
+
+@keyframes rainbowShift {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ── Video + Canvas container ── */
+#container {
+  position: relative;
+  width: 640px;
+  height: 480px;
+}
+
+#webcam {
+  width: 640px;
+  height: 480px;
+  border: 3px solid #e94560;
+  border-radius: 12px;
+  background: #000;
+  transform: scaleX(-1);
+}
+
+/* Drawing canvas — persistent strokes */
+#draw-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 640px;
+  height: 480px;
+  border-radius: 12px;
+  transform: scaleX(-1);
+  transition: background 0.4s;
+}
+
+#draw-canvas.light-bg {
+  background: rgba(255,255,255,0.85);
+}
+
+/* Particle canvas — cleared each frame, sits on top */
+#particle-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 640px;
+  height: 480px;
+  border-radius: 12px;
+  transform: scaleX(-1);
+  pointer-events: none; /* clicks pass through */
+}
+
+/* ── Status ── */
+#status {
+  font-size: 0.85rem;
+  color: #aaa;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  padding: 6px 16px;
+  transition: all 0.3s;
+}
+
+#status.drawing { color: #2ecc71; background: rgba(46,204,113,0.15); }
+#status.erasing { color: #f39c12; background: rgba(243,156,18,0.15); }
+#status.rainbow { color: #ff9ff3; background: rgba(255,159,243,0.15); }
+
+body.light-mode #status {
+  background: rgba(0,0,0,0.06);
+  color: #444;
+}
